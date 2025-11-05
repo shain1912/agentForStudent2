@@ -1,0 +1,19 @@
+# Core
+python-dotenv
+openai
+streamlit
+
+# Agent Framework
+langchain
+langchain-openai
+
+# Document Processing
+PyPDF2
+markdown
+
+# Web & API
+requests
+beautifulsoup4
+
+# Testing
+pytest

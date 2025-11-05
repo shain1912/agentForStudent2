@@ -1,0 +1,169 @@
+{
+  "project": {
+    "name": "대학생 과제 지원 ReAct Agent 시스템",
+    "version": "0.2.0",
+    "architecture": "ReAct (Reasoning + Acting)",
+    "last_updated": "2025-11-05",
+    "current_phase": "Phase 4 - Integration Complete",
+    "status": "✅ MVP 완성"
+  },
+  "migration_status": {
+    "from": "Workflow-based Architecture",
+    "to": "ReAct Agent Architecture",
+    "status": "completed",
+    "completion": 100
+  },
+  "overall_progress": {
+    "phase1_core": 100,
+    "phase2_tools": 100,
+    "phase3_prompts": 100,
+    "phase4_integration": 100,
+    "total_completion": 100
+  },
+  "completed_components": {
+    "core_engine": {
+      "CORE-002": {
+        "name": "LLM Client 최적화",
+        "status": "completed",
+        "file": "src/core/llm_client.py",
+        "features": ["최신 OpenAI API", "Rate Limit 처리", "토큰 추적", "비용 추정", "스트리밍 지원"]
+      },
+      "MEMORY-001": {
+        "name": "Buffer Memory",
+        "status": "completed",
+        "file": "src/memory/buffer_memory.py",
+        "features": ["대화 히스토리 관리", "최근 20턴 유지", "LLM 포맷 변환"]
+      },
+      "MEMORY-002": {
+        "name": "State Manager",
+        "status": "completed",
+        "file": "src/memory/state_manager.py",
+        "features": ["JSON 상태 관리", "진행률 추적", "작업 데이터 저장"]
+      },
+      "REASON-001": {
+        "name": "Prompt Template Loader",
+        "status": "completed",
+        "file": "src/prompts/loader.py",
+        "features": ["MD 파일 로드", "변수 치환", "캐싱"]
+      },
+      "REASON-002": {
+        "name": "Reasoning Engine",
+        "status": "completed",
+        "file": "src/agent/reasoning_engine.py",
+        "features": ["Thought → Action 결정", "도구 선택", "응답 파싱"]
+      },
+      "CONTROL-001": {
+        "name": "ReAct Loop",
+        "status": "completed",
+        "file": "src/control/loop.py",
+        "features": ["Reasoning → Action → Observation 사이클", "최대 반복 제한", "에러 핸들링"]
+      }
+    },
+    "tools": {
+      "TOOL-001": {
+        "name": "Base Tool Class",
+        "status": "completed",
+        "file": "src/tools/base_tool.py"
+      },
+      "TOOL-002": {
+        "name": "Tool Registry",
+        "status": "completed",
+        "file": "src/tools/registry.py"
+      },
+      "TOOL-101": {
+        "name": "Keyword Expansion Tool",
+        "status": "completed",
+        "file": "src/tools/search/keyword_tool.py"
+      },
+      "TOOL-301": {
+        "name": "Outline Generation Tool",
+        "status": "completed",
+        "file": "src/tools/writing/outline_tool.py"
+      },
+      "TOOL-302": {
+        "name": "Draft Generation Tool",
+        "status": "completed",
+        "file": "src/tools/writing/draft_tool.py"
+      }
+    },
+    "prompts": {
+      "reasoning": [
+        "src/prompts/reasoning/task_planning.md",
+        "src/prompts/reasoning/tool_selection.md",
+        "src/prompts/reasoning/reflection.md"
+      ],
+      "tools": [
+        "src/prompts/tools/keyword_expansion.md",
+        "src/prompts/tools/outline_generation.md",
+        "src/prompts/tools/draft_generation.md"
+      ]
+    },
+    "integration": {
+      "AGENT-001": {
+        "name": "ReAct Agent",
+        "status": "completed",
+        "file": "src/agent/react_agent.py",
+        "features": ["자동 도구 등록", "히스토리 추적", "토큰/비용 추정"]
+      },
+      "UI-001": {
+        "name": "CLI",
+        "status": "completed",
+        "file": "src/main.py",
+        "usage": "python src/main.py --task '작업 내용'"
+      },
+      "UI-002": {
+        "name": "Streamlit UI",
+        "status": "completed",
+        "file": "app.py",
+        "usage": "streamlit run app.py"
+      }
+    }
+  },
+  "technical_stack": {
+    "llm_backbone": "OpenAI GPT-4o-mini (최신 API)",
+    "agent_framework": "Custom ReAct Implementation",
+    "memory": "Buffer Memory (20 turns)",
+    "state_management": "JSON-based StateManager",
+    "prompt_templates": "Markdown files with variable substitution",
+    "environment": "conda agent3",
+    "dependencies": ["openai", "langchain", "streamlit", "python-dotenv"]
+  },
+  "system_architecture": {
+    "layers": [
+      "Control Loop (ReAct Orchestrator)",
+      "Reasoning Engine (Prompt-based)",
+      "Tools & Actions (Modular)",
+      "Memory & State (Buffer + JSON)",
+      "LLM Client (OpenAI API)"
+    ],
+    "workflow": "User Request → Reasoning → Tool Selection → Execution → Observation → Repeat"
+  },
+  "usage_examples": {
+    "cli": "python src/main.py --task 'AI 윤리 보고서 작성'",
+    "streamlit": "streamlit run app.py",
+    "programmatic": "agent = ReActAgent(); agent.run('작업 내용')"
+  },
+  "milestones": {
+    "M1": {
+      "name": "Core Engine 완성",
+      "status": "✅ completed",
+      "date": "2025-11-05"
+    },
+    "M2": {
+      "name": "Essential Tools 완성",
+      "status": "✅ completed",
+      "date": "2025-11-05"
+    },
+    "M3": {
+      "name": "Integration 완성",
+      "status": "✅ completed",
+      "date": "2025-11-05"
+    }
+  },
+  "next_steps": [
+    "실제 환경에서 테스트 실행",
+    "추가 도구 구현 (문헌 검색, 논리 검증 등)",
+    "성능 최적화 및 프롬프트 튜닝",
+    "에러 핸들링 강화"
+  ]
+}
